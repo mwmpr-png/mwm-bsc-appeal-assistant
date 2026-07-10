@@ -32,7 +32,7 @@ def _safe_name(name: str) -> str:
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
     history = memory.recent_generations(10)
-    return templates.TemplateResponse("index.html", {"request": request, "history": history, "case": None})
+    return templates.TemplateResponse(request=request, name="index.html", context={"history": history, "case": None})
 
 
 @app.post("/generate", response_class=HTMLResponse)
@@ -78,7 +78,7 @@ async def generate(
         },
     )
     history = memory.recent_generations(10)
-    return templates.TemplateResponse("index.html", {"request": request, "history": history, "case": case, "case_id": case_id})
+    return templates.TemplateResponse(request=request, name="index.html", context={"history": history, "case": case, "case_id": case_id})
 
 
 @app.get("/download/{case_id}/{doc_type}")
