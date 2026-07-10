@@ -1,0 +1,38 @@
+{
+  "policy_number": "103654/1815131000",
+  "client_name": "Leow Yong Peng",
+  "rep_name": "CHUA LYE KIAT IVAN",
+  "rep_code": "D000301",
+  "manager_name": "CHUA LYE KIAT IVAN",
+  "director_name": "CHUA LYE KIAT IVAN",
+  "measurement_quarter": "Q1 2026",
+  "result_category": "Cat 2",
+  "rectification_required": "Y",
+  "plan_name": "LUXE PLUS SOLITIARE (SP WHOLE LIFE)",
+  "observations": [
+    "OBSERVATION 1: THE BUDGET SECTION IS INCOMPLETE IN THE FINANCIAL PROFILE SECTION OF THE TFP.",
+    "OBSERVATION 2: THE POLICY TERM OF THE POLICY RECOMMENDED WAS OMITTED IN THE SPECIAL DISCLOSURE FORM."
+  ],
+  "tfp_summary": {
+    "client_name": "Leow Yong Peng",
+    "fa_name": "Ivan Chua Lye Kiat",
+    "supervisor_name": "Ivan Chua Lye Kiat",
+    "risk_profile": "Balanced",
+    "product": "Luxe Plus Solitaire II (LTMW)",
+    "insurer": "Income",
+    "fund": "",
+    "date_signed": "8/11/2025",
+    "premium": "1,000,000",
+    "age": "56",
+    "occupation": "Director",
+    "retirement_shortfall": "",
+    "retirement_amt": "",
+    "business_trail": "Client (current age 55) understands that CPF monies alone are insufficient for retirement based on today's standard of living and inflation. Hence client wishes to explore options to enhance his retirement income, after reviewing his desired retirement age and plan. \r\rClient’s desired monthly retirement income is $10,000, which equates to $120,000 per year. This is partially met by CPF LIFE, which will generate $20,400/year from age 65 onwards. \r\rPremium financing was included to leverage on the lower interest rate and a higher cash benefit payout. Client will benefit from this arrangement as long as the Cost of Fund (COF) is not excessively high. The client can own a $1 million annuity with a $280k downpayment.  CIMB can finance the premium up to 72%, as the day 1 cash value is 80% of premium, however as a loan, it is subjected to interest repayment. This unique proposition rest upon CIMB financing charge versus the plan's projected return. These rates/values are not guaranteed. Client is aware that the payout will only start monthly after 3 years and payout from the 37th month onwards.  This understanding is CLEAR and accepted.\r\rPlease see attached Financing Sheet of Income Annuity and financing by CIMB. \rSource of funds is 28% via cash/saving and 72% from CIMB\r\rAny remaining shortfall between CPF LIFE and the desired income will be met by the client’s other investments. The premiums for his Income's Luxe Plus plans will be comfortably funded from his existing CPF/cash savings rather than his employment income. The premium commitment exposure remains below 50% of his total net worth, reflecting prudent diversification and sufficient liquidity retention.\r\rI have explained that the dividend payout may vary due to interest rate fluctuation. Client has decided to proceed with the application."
+  },
+  "scorecard_filename": "D000301_CHUA LYE KIAT IVAN_Q1 2026.pdf",
+  "tfp_filename": "Leow Yong Peng TFP - 1815131000.pdf",
+  "id": "uat",
+  "drafting_mode": "built_in_rules",
+  "appeal_justification": "I respectfully appeal for the observations for Leow Yong Peng under policy 103654/1815131000 to be considered as documentation and disclosure rectifications rather than an unsuitable recommendation. The recommendation of LUXE PLUS SOLITIARE (SP WHOLE LIFE) was made in the context of the client's stated retirement planning objective, documented financial profile, Balanced, available budget/source of funds, and preference for an investment-linked solution with potential dividend distribution and insurance coverage. The points raised will be rectified with the client through the Client Review Form and supporting documents.\n\nObservation 1: The budget section will be completed and reviewed with the client to evidence affordability clearly. The rectification will document the source of funds, the budget used for the recommendation, and that the client retains sufficient liquidity after implementation.\n\nObservation 2: The policy term will be inserted into the Special Disclosure Form and reviewed with the client. The rectification is to ensure the client has a clear record of the policy duration and key product terms before continuing with the recommendation.\n\nThe client will be provided with the corrected explanation, including the product term, minimum investment period, premium commitment, ongoing charges, lapse risk, investment risk, and the non-guaranteed nature of dividends and investment returns. Where relevant, the fund factsheet and product summary will be attached. The documentation will also be amended to avoid misleading comparisons, avoid the word 'projection' in relation to dividends, and refer correctly to the underlying ILP sub-fund rather than a portfolio where only one fund was recommended. On this basis, I request for the appeal to be favourably considered, as the recommendation rationale remains aligned to the client's objectives and circumstances, with the identified issues capable of rectification through clearer documentation and client acknowledgment.",
+  "crf_wording": "I have reviewed the TFP and recommendation for LUXE PLUS SOLITIARE (SP WHOLE LIFE). I understand and acknowledge the rectifications explained by my Financial Planner as follows:\n\nObservation 1: The budget section will be completed and reviewed with the client to evidence affordability clearly. The rectification will document the source of funds, the budget used for the recommendation, and that the client retains sufficient liquidity after implementation.\n\nObservation 2: The policy term will be inserted into the Special Disclosure Form and reviewed with the client. The rectification is to ensure the client has a clear record of the policy duration and key product terms before continuing with the recommendation.\n\nI understand that investment returns and dividend payouts are not guaranteed, may fluctuate, may be reduced or stopped, and that past performance or historical distributions are not indicative of, or a guarantee of, future results. I also understand that ongoing policy and insurance charges may continue throughout the policy term and that the policy may lapse if the account value is insufficient to cover deductions. The corrected documentation and supporting documents have been reviewed with me."
+}

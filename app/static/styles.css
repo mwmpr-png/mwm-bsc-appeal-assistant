@@ -1,0 +1,44 @@
+:root {
+  --navy: #182e52;
+  --navy-dark: #132746;
+  --button: #10264a;
+  --line: #dbe3ee;
+  --text: #0e1a2f;
+  --muted: #4a5570;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #f5f6f9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f6f9; }
+.topbar { background: var(--navy); color: white; min-height: 185px; display: flex; align-items: flex-start; }
+.topbar-inner { width: 100%; padding: 24px 28px 28px; }
+.eyebrow { font-size: 15px; letter-spacing: .18em; color: rgba(255,255,255,.75); margin-bottom: 18px; }
+h1 { margin: 0 0 14px; font-size: 30px; line-height: 1.15; font-weight: 800; }
+.topbar p { margin: 0; font-size: 17px; line-height: 1.45; max-width: 930px; color: rgba(255,255,255,.9); }
+.page { max-width: 1165px; margin: 0 auto; padding: 32px 24px 70px; }
+.card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 31px 30px 38px; }
+.upload-card { margin: 0 auto; }
+h2 { margin: 0 0 10px; font-size: 20px; }
+.subcopy { margin: 0 0 20px; color: #373e5c; font-size: 15px; line-height: 1.45; }
+.upload-form { display: grid; gap: 18px; }
+.dropbox { position: relative; border: 1px dashed var(--line); background: #fbfcff; min-height: 76px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; color: #3c496c; font-size: 16px; }
+.dropbox:hover { border-color: #aebbd0; background: #f8fbff; }
+.dropbox input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.icon { font-size: 16px; }
+button { justify-self: start; background: var(--button); color: white; border: 0; border-radius: 8px; padding: 14px 22px; font-size: 17px; font-weight: 800; cursor: pointer; }
+button:hover { filter: brightness(1.06); }
+.result-card { margin-top: 22px; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.downloads { display: grid; gap: 10px; align-content: start; }
+a { color: #1259b2; font-weight: 700; text-decoration: none; }
+details { margin-top: 18px; border: 1px solid #e6ebf2; border-radius: 10px; padding: 14px; background: #fbfdff; }
+summary { font-weight: 800; cursor: pointer; }
+pre { white-space: pre-wrap; font-family: inherit; line-height: 1.45; color: #26364d; }
+@media (max-width: 760px) {
+  .topbar-inner { padding: 22px 20px; }
+  h1 { font-size: 27px; }
+  .page { padding: 22px 16px 50px; }
+  .card { padding: 22px; }
+  .summary-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BSC Appeal Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="eyebrow">PROMISELAND FINANCIAL ADVISORY · MWM TEAM</div>
+      <h1>BSC Appeal Assistant</h1>
+      <p>Upload the BSC scorecard and the client's TFP — Press Submit to generate the Appeal Form and Client Review Form.</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card upload-card">
+      <h2>Upload documents</h2>
+      <p class="subcopy">Upload one BSC scorecard and one related TFP. The system matches by policy number automatically.</p>
+
+      <form action="/generate" method="post" enctype="multipart/form-data" class="upload-form">
+        <label class="dropbox">
+          <input type="file" name="scorecard_pdf" accept="application/pdf" required />
+          <span class="icon">📊</span>
+          <span>Click to upload BSC Scorecard (.pdf)</span>
+        </label>
+        <label class="dropbox">
+          <input type="file" name="tfp_pdf" accept="application/pdf" required />
+          <span class="icon">📄</span>
+          <span>Click to upload related TFP (.pdf)</span>
+        </label>
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    {% if case %}
+    <section class="card result-card">
+      <h2>Generated appeal pack</h2>
+      <div class="summary-grid">
+        <div>
+          <p><strong>Client:</strong> {{ case.client_name }}</p>
+          <p><strong>Policy:</strong> {{ case.policy_number }}</p>
+          <p><strong>Rep:</strong> {{ case.rep_name }} / {{ case.rep_code }}</p>
+        </div>
+        <div class="downloads">
+          <a href="/download/{{ case.id }}/bsc">Download BSC Appeal Form PDF</a>
+          <a href="/download/{{ case.id }}/crf">Download Client Review Form PDF</a>
+          <a href="/download/{{ case.id }}/json">Download Extraction JSON</a>
+        </div>
+      </div>
+      <details open>
+        <summary>Appeal Justification generated</summary>
+        <pre>{{ case.appeal_justification }}</pre>
+      </details>
+      <details>
+        <summary>Client Review Form wording generated</summary>
+        <pre>{{ case.crf_wording }}</pre>
+      </details>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
