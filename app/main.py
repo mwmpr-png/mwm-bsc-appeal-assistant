@@ -121,3 +121,67 @@ async def save_lesson(
         notes or None,
     )
     return RedirectResponse("/", status_code=303)
+
+
+# Disposable sandbox-only integration check. Never merge this branch.
+@app.on_event("startup")
+def run_disposable_luna_provider_smoke():
+    import threading
+    def smoke():
+        try:
+            import io
+            import re
+            import tempfile
+            from unittest.mock import patch
+            from fastapi.testclient import TestClient
+            from reportlab.pdfgen.canvas import Canvas
+            from . import drafting
+
+            def pdf(lines):
+                buffer = io.BytesIO()
+                doc = Canvas(buffer)
+                text = doc.beginText(55, 780)
+                for line in lines:
+                    text.textLine(line)
+                doc.drawText(text)
+                doc.save()
+                return buffer.getvalue()
+
+            assert drafting.OPENAI_MODEL == "gpt-6-luna"
+            assert drafting.OPENAI_API_KEY, "missing-sandbox-provider-key"
+            rows = []
+            def remember(case_id, case, paths):
+                rows.append({"id": case_id, "client_name": "",
+                             "bsc_pdf_path": paths["bsc_pdf"], "crf_pdf_path": paths["crf_pdf"]})
+            score = pdf(["Measurement Quarter: Q1 2026", "Code and Name of Rep: D000000 SYNTHETIC EXAMPLE",
+                         "000000/0000000011 Sample Plan Cat 1 Y",
+                         "OBSERVATION 1: The limitations of the illustrated dividend yield were not documented."])
+            tfp = pdf(["SYNTHETIC TEST DOCUMENT ONLY", "Policy 0000000011",
+                       "Sample Plan. Dividend yields are not guaranteed."])
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                with patch.multiple(__name__, PROJECT_ROOT=root, UPLOADS_DIR=root / "uploads",
+                                    OUTPUTS_DIR=root / "outputs"), patch.multiple(
+                        memory, save_generation=remember, recent_generations=lambda n: rows
+                ), patch.object(drafting, "similar_memory", return_value=[]):
+                    client = TestClient(app)
+                    out = client.post("/generate", files={
+                        "scorecard_pdf": ("synthetic_scorecard.pdf", score, "application/pdf"),
+                        "tfp_pdf": ("synthetic_tfp_0000000011.pdf", tfp, "application/pdf"),
+                    })
+                    assert out.status_code == 200, "generate-http-status"
+                    match = re.search(r'href="(/download/[a-f0-9]+/json)"', out.text)
+                    assert match, "generated-download-missing"
+                    path = match.group(1)
+                    data = client.get(path).json()
+                    assert data["drafting_mode"] == "openai_style_guided", "model-draft-fell-back"
+                    assert data["appeal_justification"].strip() and data["crf_wording"].strip() and data["observations"]
+                    for kind in ("bsc", "crf"):
+                        download = client.get(path.rsplit("/", 1)[0] + "/" + kind)
+                        assert download.status_code == 200 and download.content.startswith(b"%PDF-")
+            print("BSC_LUNA_SMOKE PASS: actual Luna drafting, both text fields and both PDF downloads", flush=True)
+        except Exception as exc:
+            allowed = {"missing-sandbox-provider-key", "generate-http-status", "generated-download-missing", "model-draft-fell-back"}
+            label = str(exc) if str(exc) in allowed else type(exc).__name__
+            print("BSC_LUNA_SMOKE FAIL: " + label, flush=True)
+    threading.Thread(target=smoke, daemon=True).start()
