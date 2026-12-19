@@ -303,17 +303,36 @@ def ai_draft(case: dict[str, Any]) -> dict[str, str] | None:
         import json
         client = OpenAI(api_key=OPENAI_API_KEY)
         sims = similar_memory(case.get("observations") or [])
+        model_options = (
+            {"reasoning": {"effort": "none"}}
+            if OPENAI_MODEL.startswith("gpt-6")
+            else {"temperature": 0.05}
+        )
+        keys = ("appeal_justification", "crf_wording")
         response = client.responses.create(
             model=OPENAI_MODEL,
             input=_prompt(case, sims),
-            temperature=0.05,
+            text={"format": {
+                "type": "json_schema",
+                "name": "bsc_appeal_draft",
+                "strict": True,
+                "schema": {
+                    "type": "object",
+                    "properties": {key: {"type": "string"} for key in keys},
+                    "required": list(keys),
+                    "additionalProperties": False,
+                },
+            }},
+            **model_options,
         )
-        text = getattr(response, "output_text", "") or ""
-        data = json.loads(text[text.find("{"): text.rfind("}") + 1])
-        return {
-            "appeal_justification": str(data.get("appeal_justification", "")).strip(),
-            "crf_wording": str(data.get("crf_wording", "")).strip(),
-        }
+        if getattr(response, "status", None) != "completed":
+            return None
+        data = json.loads(getattr(response, "output_text", "") or "")
+        if not isinstance(data, dict) or any(
+            not isinstance(data.get(key), str) or not data[key].strip() for key in keys
+        ):
+            return None
+        return {key: data[key].strip() for key in keys}
     except Exception:
         return None
 
